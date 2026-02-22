@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Review Commit Range"
+  short_description: "Review commits by range using repo Go guidelines."
+  default_prompt: "Use this skill to review a commit range with severity MUST/SHOULD/SUGGEST based on docs/guidelines/go-coding.md."

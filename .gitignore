@@ -1,0 +1,28 @@
+# Go build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go workspace
+/go.work
+/go.work.sum
+
+# Pants output
+/dist/
+/dist/**
+/.pants.d/
+/.pants.d/**
+
+# Local env
+/.envrc
+
+# macOS
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/

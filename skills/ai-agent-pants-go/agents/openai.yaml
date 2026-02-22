@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Agent Pants Go"
+  short_description: "Create Go agents with Pants in this repo."
+  default_prompt: "Use this skill to add a new Go agent under agents/ with Pants targets and shared services, following repo workflows."
