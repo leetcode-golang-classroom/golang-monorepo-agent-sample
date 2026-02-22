@@ -6,62 +6,71 @@ import (
 	"testing"
 )
 
-func TestRunHelp(t *testing.T) {
-	var stdout, stderr bytes.Buffer
-	code := run([]string{"-h"}, strings.NewReader(""), &stdout, &stderr)
-	if code != 0 {
-		t.Fatalf("expected exit code 0, got %d", code)
+func TestRun(t *testing.T) {
+	tests := []struct {
+		name         string
+		args         []string
+		stdin        string
+		wantCode     int
+		wantStdout   string
+		wantStdoutIn string
+		wantStderr   string
+		wantStderrIn string
+	}{
+		{
+			name:         "help",
+			args:         []string{"-h"},
+			wantCode:     0,
+			wantStdoutIn: "Usage:",
+		},
+		{
+			name:       "args",
+			args:       []string{"hello", "world"},
+			wantCode:   0,
+			wantStdout: "[demo] hello world",
+		},
+		{
+			name:       "stdin",
+			stdin:      "from stdin\n",
+			wantCode:   0,
+			wantStdout: "[demo] from stdin",
+		},
+		{
+			name:         "no input",
+			wantCode:     1,
+			wantStderrIn: "no input provided",
+		},
 	}
-	if !strings.Contains(stdout.String(), "Usage:") {
-		t.Fatalf("expected help output, got: %s", stdout.String())
-	}
-	if stderr.Len() != 0 {
-		t.Fatalf("expected no stderr, got: %s", stderr.String())
-	}
-}
 
-func TestRunArgs(t *testing.T) {
-	var stdout, stderr bytes.Buffer
-	code := run([]string{"hello", "world"}, strings.NewReader(""), &stdout, &stderr)
-	if code != 0 {
-		t.Fatalf("expected exit code 0, got %d", code)
-	}
-	got := strings.TrimSpace(stdout.String())
-	want := "[demo] hello world"
-	if got != want {
-		t.Fatalf("expected %q, got %q", want, got)
-	}
-	if stderr.Len() != 0 {
-		t.Fatalf("expected no stderr, got: %s", stderr.String())
-	}
-}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var stdout, stderr bytes.Buffer
+			code := run(tt.args, strings.NewReader(tt.stdin), &stdout, &stderr)
+			if code != tt.wantCode {
+				t.Fatalf("expected exit code %d, got %d", tt.wantCode, code)
+			}
 
-func TestRunStdin(t *testing.T) {
-	var stdout, stderr bytes.Buffer
-	code := run(nil, strings.NewReader("from stdin\n"), &stdout, &stderr)
-	if code != 0 {
-		t.Fatalf("expected exit code 0, got %d", code)
-	}
-	got := strings.TrimSpace(stdout.String())
-	want := "[demo] from stdin"
-	if got != want {
-		t.Fatalf("expected %q, got %q", want, got)
-	}
-	if stderr.Len() != 0 {
-		t.Fatalf("expected no stderr, got: %s", stderr.String())
-	}
-}
+			gotStdout := strings.TrimSpace(stdout.String())
+			gotStderr := strings.TrimSpace(stderr.String())
 
-func TestRunNoInput(t *testing.T) {
-	var stdout, stderr bytes.Buffer
-	code := run(nil, strings.NewReader(""), &stdout, &stderr)
-	if code != 1 {
-		t.Fatalf("expected exit code 1, got %d", code)
-	}
-	if stdout.Len() != 0 {
-		t.Fatalf("expected no stdout, got: %s", stdout.String())
-	}
-	if !strings.Contains(stderr.String(), "no input provided") {
-		t.Fatalf("expected error message, got: %s", stderr.String())
+			if tt.wantStdout != "" && gotStdout != tt.wantStdout {
+				t.Fatalf("expected stdout %q, got %q", tt.wantStdout, gotStdout)
+			}
+			if tt.wantStdoutIn != "" && !strings.Contains(gotStdout, tt.wantStdoutIn) {
+				t.Fatalf("expected stdout to contain %q, got %q", tt.wantStdoutIn, gotStdout)
+			}
+			if tt.wantStderr != "" && gotStderr != tt.wantStderr {
+				t.Fatalf("expected stderr %q, got %q", tt.wantStderr, gotStderr)
+			}
+			if tt.wantStderrIn != "" && !strings.Contains(gotStderr, tt.wantStderrIn) {
+				t.Fatalf("expected stderr to contain %q, got %q", tt.wantStderrIn, gotStderr)
+			}
+			if tt.wantStderr == "" && tt.wantStderrIn == "" && gotStderr != "" {
+				t.Fatalf("expected no stderr, got %q", gotStderr)
+			}
+			if tt.wantStdout == "" && tt.wantStdoutIn == "" && gotStdout != "" {
+				t.Fatalf("expected no stdout, got %q", gotStdout)
+			}
+		})
 	}
 }
