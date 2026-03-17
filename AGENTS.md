@@ -29,6 +29,7 @@
 ## Codex Skills
 - `skills/ai-agent-pants-go/` 建立 Go agent 與 Pants targets 的技能。
 - `skills/code-review-commit-range/` 依 commit 範圍做 code review 的技能。
+- `skills/resume-optimizer/` 以 STAR 格式根據 GitHub 與履歷生成精煉履歷的技能。
 - 使用 `skill-installer` 從本 repo 安裝 skills 時，請加上 `--ref master`（本 repo 預設分支為 `master`）。
 
 ## 開發流程整理

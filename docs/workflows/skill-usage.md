@@ -23,6 +23,7 @@ flowchart TD
 ## 現有 Skills
 - `skills/ai-agent-pants-go/` 建立 Go agent 與 Pants targets 的技能。
 - `skills/code-review-commit-range/` 依 commit 範圍做 code review 的技能。
+- `skills/resume-optimizer/` 以 STAR 格式根據 GitHub 與履歷生成精煉履歷的技能。
 
 ## 注意事項
 - 不要在多個回合中假設 skill 持續有效，除非再次被提及。

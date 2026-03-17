@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resume Optimizer"
+  short_description: "以 STAR 格式，根據 GitHub 與現有履歷生成精煉履歷。"
+  default_prompt: "使用此技能以 NotebookLM 萃取 GitHub 與履歷資料，並由 Claude 以 STAR 格式重寫為精煉的 Markdown 履歷。"
